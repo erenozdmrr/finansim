@@ -1,7 +1,8 @@
-const CACHE_NAME = "finansim-shell-v1";
+const CACHE_NAME = "finansim-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./faiz.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
