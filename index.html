@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14231f">
+<title>Finansım — Kişisel Finans</title>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#14231f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finansım">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+<style>
+:root{--bg:#f3f6f4;--panel:#fff;--ink:#18251f;--muted:#6b7972;--line:#dfe6e1;--accent:#167653;--accent2:#e4f3ec;--red:#c94d4d;--redbg:#faeaea;--amber:#a66a13;--shadow:0 8px 24px rgba(20,45,34,.06)}
+:root[data-theme=dark]{--bg:#101815;--panel:#19241f;--ink:#e9f1ec;--muted:#a0afa6;--line:#2c3b33;--accent:#69c69a;--accent2:#203b2e;--red:#ff8585;--redbg:#3a2525;--amber:#edbd6c;--shadow:0 8px 24px rgba(0,0,0,.18);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:900px;margin:auto;padding:18px 16px 24px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--accent)}
+.header-actions{display:flex;gap:8px}.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 11px}
+h1{font-size:25px;letter-spacing:-.7px;margin:4px 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.hero{background:linear-gradient(135deg,#142c23,#214d3b);color:#fff;border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.hero .eyebrow{font-size:11px;letter-spacing:1px;color:#b9d8c7;font-weight:700}.net{font-size:32px;font-weight:800;letter-spacing:-1px;margin:5px 0 16px;font-variant-numeric:tabular-nums}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hero-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);padding:11px;border-radius:13px}.hero-stat small{display:block;color:#c5dacf;font-size:11px;margin-bottom:5px}.hero-stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}
+.card small,.muted{color:var(--muted)}.card small{font-size:12px}.amount{font-size:21px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}.green{color:var(--accent)}.red{color:var(--red)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.section-head h2{font-size:16px;margin:0}.linkbtn{border:0;background:none;color:var(--accent);font-weight:700;padding:5px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 5px;color:var(--ink);font-size:12px;font-weight:650}.quick i{display:block;font-style:normal;font-size:20px;margin-bottom:5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.item-title{font-weight:700}.item-sub{font-size:12px;color:var(--muted);margin-top:3px}.item-amount{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:9px}.progress>span{display:block;height:100%;background:var(--accent);border-radius:20px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);max-width:900px;margin:auto}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 1px;font-weight:650}nav button span{display:block;font-size:19px;margin-bottom:3px}nav button.active{color:var(--accent)}
+.page{display:none}.page.active{display:block}
+.primary{background:var(--accent);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:750}.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:650}.danger{color:var(--red);border-color:var(--red)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);min-width:0}.field textarea{min-height:70px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:13px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:30px;padding:8px 12px;font-size:12px}.tabs button.active{background:var(--accent2);color:var(--accent);border-color:var(--accent)}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{padding:10px 5px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-weight:650}
+.barlist{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:75px 1fr auto;gap:8px;align-items:center;font-size:12px}.bartrack{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.barfill{height:100%;background:var(--accent)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:var(--panel);color:var(--ink);width:min(100%,650px);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(22px + env(safe-area-inset-bottom))}.sheet h2{margin:0 0 15px;font-size:19px}.close{float:right}
+.notice{background:var(--accent2);color:var(--accent);padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.5;margin:10px 0}
+.badge{font-size:10px;padding:4px 7px;border-radius:20px;background:var(--accent2);color:var(--accent);font-weight:700}.badge.overdue{background:var(--redbg);color:var(--red)}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">finans<span>ım.</span></div><div class="header-actions"><button class="iconbtn" onclick="toggleTheme()" aria-label="Tema">◐</button><button class="iconbtn" onclick="openBackup()" aria-label="Yedekleme">⇧</button></div></header>
+<section id="dashboard" class="page active">
+<h1>Genel bakış</h1><p class="sub" id="todayLabel"></p>
+<div class="hero"><div class="eyebrow">NET FİNANSAL DURUM</div><div class="net" id="netWorth">₺0</div><div class="hero-grid"><div class="hero-stat"><small>Toplam varlık</small><b id="heroAssets">₺0</b></div><div class="hero-stat"><small>Toplam borç</small><b id="heroDebt">₺0</b></div></div></div>
+<div class="cards"><div class="card"><small>Bu ay gelir</small><div class="amount green" id="monthIncome">₺0</div></div><div class="card"><small>Bu ay gider</small><div class="amount red" id="monthExpense">₺0</div></div><div class="card"><small>Bu ay net akış</small><div class="amount" id="monthNet">₺0</div></div><div class="card"><small>Yaklaşan ödeme</small><div class="amount" id="upcomingTotal">₺0</div></div></div>
+<div class="section-head"><h2>Hızlı işlem</h2></div><div class="quick">
+<button onclick="openTxn('income')"><i>＋</i>Gelir</button><button onclick="openTxn('expense')"><i>－</i>Gider</button><button onclick="openDebt()"><i>▤</i>Borç</button><button onclick="openAsset()"><i>◈</i>Varlık</button>
+</div>
+<div class="section-head"><h2>Yaklaşan ödemeler</h2><button class="linkbtn" onclick="showPage('calendar')">Tümünü gör</button></div><div id="dashboardUpcoming"></div>
+<div class="section-head"><h2>Borç kapatma hedefi</h2><button class="linkbtn" onclick="showPage('goals')">Hedefler</button></div><div id="dashboardGoals"></div>
+</section>
+
+<section id="debts" class="page"><h1>Borçlarım</h1><p class="sub">Banka, kredi kartı ve kişisel borçlarını ayrıntılı takip et.</p><div class="cards"><div class="card"><small>Kalan toplam borç</small><div class="amount red" id="debtTotal">₺0</div></div><div class="card"><small>Aylık planlı ödeme</small><div class="amount" id="debtMonthly">₺0</div></div></div><button class="primary" onclick="openDebt()">＋ Borç ekle</button><div id="debtList" style="margin-top:13px"></div></section>
+
+<section id="transactions" class="page"><h1>Gelir & gider</h1><p class="sub">Tüm para hareketlerini tek yerden kaydet.</p><div class="tabs"><button class="active" onclick="filterTx('all',this)">Tümü</button><button onclick="filterTx('income',this)">Gelirler</button><button onclick="filterTx('expense',this)">Giderler</button></div><div class="cards"><div class="card"><small>Bu ay gelir</small><div class="amount green" id="txIncome">₺0</div></div><div class="card"><small>Bu ay gider</small><div class="amount red" id="txExpense">₺0</div></div></div><div class="actions"><button class="primary" onclick="openTxn('income')">＋ Gelir ekle</button><button class="secondary" onclick="openTxn('expense')">－ Gider ekle</button></div><div id="txList" style="margin-top:12px"></div></section>
+
+<section id="assets" class="page"><h1>Varlıklarım</h1><p class="sub">Nakit ve banka hesaplarının bakiyelerini takip et.</p><div class="card"><small>Toplam varlık</small><div class="amount green" id="assetTotal">₺0</div></div><div class="actions"><button class="primary" onclick="openAsset()">＋ Varlık / hesap ekle</button></div><div id="assetList" style="margin-top:12px"></div></section>
+
+<section id="calendar" class="page"><h1>Ödeme takvimi</h1><p class="sub">Vadesi gelen ve yaklaşan borç ödemeleri.</p><div class="notice">Bir ödeme kaydettiğinde ilgili borç bakiyesi azalır. Ödeme, harcama raporlarında ikinci kez gider sayılmaz.</div><div id="paymentList"></div></section>
+
+<section id="reports" class="page"><h1>Raporlar</h1><p class="sub">Aylık gelir, gider ve nakit akışını incele.</p><div class="cards"><div class="card"><small>Toplam gelir</small><div class="amount green" id="reportIncome">₺0</div></div><div class="card"><small>Toplam gider</small><div class="amount red" id="reportExpense">₺0</div></div></div><div class="panel"><b>Son 6 ay nakit akışı</b><div class="barlist" id="reportBars" style="margin-top:15px"></div></div><div class="panel"><b>Gider kategorileri (bu ay)</b><div id="categoryReport" style="margin-top:12px"></div></div></section>
+
+<section id="goals" class="page"><h1>Hedeflerim</h1><p class="sub">Borç azaltma ve birikim hedeflerini takip et.</p><button class="primary" onclick="openGoal()">＋ Hedef ekle</button><div id="goalList" style="margin-top:13px"></div></section>
+
+<section id="settings" class="page"><h1>Diğer</h1><p class="sub">Raporlar, hedefler, ödeme takvimi ve uygulama ayarları.</p><div class="panel"><b>Finans araçları</b><div class="actions"><button class="secondary" onclick="showPage('reports')">Raporlar</button><button class="secondary" onclick="showPage('goals')">Hedeflerim</button><button class="secondary" onclick="showPage('calendar')">Ödeme takvimi</button></div></div><div class="section-head"><h2>Ayarlar & yedekleme</h2></div><div class="panel"><b>Veri güvenliği</b><p class="muted" style="font-size:13px;line-height:1.5">Bu sürüm banka hesaplarına bağlanmaz ve verilerini otomatik olarak başka cihazlarla eşitlemez. Tarayıcı verileri silinirse kayıtların kaybolabilir. JSON yedeğini düzenli olarak Dosyalar'a kaydet.</p><div class="actions"><button class="primary" onclick="exportData()">Yedeği indir</button><button class="secondary" onclick="document.getElementById('importFile').click()">Yedekten geri yükle</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></div></div><div class="panel"><b>Görünüm</b><div class="actions"><button class="secondary" onclick="toggleTheme()">Açık / koyu temayı değiştir</button></div></div><div class="panel"><b>Verileri sıfırla</b><p class="muted" style="font-size:13px">Bu işlem tüm yerel kayıtları siler. Önce yedek almanı öneririz.</p><button class="secondary danger" onclick="resetData()">Tüm verileri sil</button></div><p class="muted" style="font-size:11px;text-align:center">Finansım · İlk sürüm 1.0</p></section>
+</div>
+
+<nav>
+<button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Özet</button>
+<button data-page="debts" onclick="showPage('debts')"><span>▤</span>Borçlar</button>
+<button data-page="transactions" onclick="showPage('transactions')"><span>⇄</span>Gelir/Gider</button>
+<button data-page="assets" onclick="showPage('assets')"><span>◈</span>Varlıklar</button>
+<button data-page="settings" onclick="showPage('settings')"><span>☰</span>Diğer</button>
+</nav>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="iconbtn close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<script>
+const KEY='finansim_v1';
+const fresh=()=>({debts:[],tx:[],assets:[],goals:[],theme:'light'});
+let db=load(),txFilter='all';
+function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(Number(n)||0);
+const num=id=>Number(document.getElementById(id).value)||0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const monthKey=d=>(d||'').slice(0,7);
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='calendar'||p==='reports'||p==='goals')render();window.scrollTo(0,0)}
+function toggleTheme(){db.theme=db.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=db.theme;localStorage.setItem(KEY,JSON.stringify(db))}
+function openModal(html){document.getElementById('modalContent').innerHTML=html;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function field(label,id,type='text',value='',extra=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value)}" ${extra}></div>`}
+function openDebt(id){const d=db.debts.find(x=>x.id===id)||{};openModal(`<h2>${id?'Borcu düzenle':'Yeni borç ekle'}</h2><div class="formgrid">
+<div class="field"><label>Borç türü</label><select id="dType"><option ${d.type==='Kredi kartı'?'selected':''}>Kredi kartı</option><option ${d.type==='İhtiyaç kredisi'?'selected':''}>İhtiyaç kredisi</option><option ${d.type==='Taşıt / konut kredisi'?'selected':''}>Taşıt / konut kredisi</option><option ${d.type==='Kişisel borç'?'selected':''}>Kişisel borç</option><option ${d.type==='Diğer'?'selected':''}>Diğer</option></select></div>
+${field('Banka / alacaklı','dName','text',d.name||'')}
+${field('Güncel kalan borç (₺)','dBalance','number',d.balance??'','min="0" step="0.01"')}
+${field('Faiz oranı yıllık (%)','dRate','number',d.rate??'','min="0" step="0.01"')}
+${field('Aylık planlı ödeme (₺)','dMonthly','number',d.monthly??'','min="0" step="0.01"')}
+${field('Son ödeme günü / vade','dDue','date',d.due||'')}
+${field('Toplam taksit sayısı','dCount','number',d.count??'','min="0" step="1"')}
+${field('Kalan taksit sayısı','dRemaining','number',d.remaining??'','min="0" step="1"')}
+<div class="field full"><label>Not</label><textarea id="dNote">${esc(d.note||'')}</textarea></div></div><div class="actions"><button class="primary" onclick="saveDebt('${id||''}')">Kaydet</button>${id?`<button class="secondary danger" onclick="deleteDebt('${id}')">Borcu sil</button>`:''}</div>`)}
+function saveDebt(id){const name=document.getElementById('dName').value.trim(),balance=num('dBalance');if(!name||balance<0){alert('Banka/alacaklı adı ve geçerli borç tutarı gir.');return}const old=db.debts.find(x=>x.id===id);const obj={id:id||crypto.randomUUID(),type:document.getElementById('dType').value,name,balance,rate:num('dRate'),monthly:num('dMonthly'),due:document.getElementById('dDue').value,count:num('dCount'),remaining:num('dRemaining'),note:document.getElementById('dNote').value};if(old)Object.assign(old,obj);else db.debts.push(obj);closeModal();save()}
+function deleteDebt(id){if(confirm('Bu borç kaydı silinsin mi? Geçmiş ödeme hareketleri silinmez.')){db.debts=db.debts.filter(x=>x.id!==id);closeModal();save()}}
+function openTxn(type,id){const t=db.tx.find(x=>x.id===id)||{};const kind=type||t.type||'expense';openModal(`<h2>${id?'İşlemi düzenle':kind==='income'?'Gelir ekle':'Gider ekle'}</h2><div class="formgrid">
+<div class="field"><label>İşlem türü</label><select id="tType"><option value="income" ${kind==='income'?'selected':''}>Gelir</option><option value="expense" ${kind==='expense'?'selected':''}>Gider</option></select></div>
+${field('Tutar (₺)','tAmount','number',t.amount??'','min="0.01" step="0.01"')}
+<div class="field"><label>Kategori</label><select id="tCategory">${(kind==='income'?['Maaş','Ek gelir','Tamir / hizmet','Satış','Diğer']:['Market','Kira','Fatura','Ulaşım','Yeme içme','Sağlık','Alışveriş','Eğlence','Diğer']).map(c=>`<option ${t.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+${field('Tarih','tDate','date',t.date||today())}
+${field('Açıklama','tDesc','text',t.desc||'')}
+</div><div class="notice">Bu kayıt normal gelir/gider hareketidir. Borç ödemesi girmek için Borçlar veya Ödeme Takvimi bölümünü kullan.</div><div class="actions"><button class="primary" onclick="saveTxn('${id||''}')">Kaydet</button>${id?`<button class="secondary danger" onclick="deleteTxn('${id}')">Sil</button>`:''}</div>`)}
+function saveTxn(id){const amount=num('tAmount');if(amount<=0){alert('Geçerli bir tutar gir.');return}const o={id:id||crypto.randomUUID(),type:document.getElementById('tType').value,amount,category:document.getElementById('tCategory').value,date:document.getElementById('tDate').value||today(),desc:document.getElementById('tDesc').value};const old=db.tx.find(x=>x.id===id);if(old)Object.assign(old,o);else db.tx.push(o);closeModal();save()}
+function deleteTxn(id){if(confirm('İşlem silinsin mi?')){db.tx=db.tx.filter(x=>x.id!==id);closeModal();save()}}
+function openAsset(id){const a=db.assets.find(x=>x.id===id)||{};openModal(`<h2>${id?'Varlığı düzenle':'Varlık / hesap ekle'}</h2><div class="formgrid"><div class="field"><label>Hesap türü</label><select id="aType">${['Banka hesabı','Nakit','Birikim','Diğer varlık'].map(x=>`<option ${a.type===x?'selected':''}>${x}</option>`).join('')}</select></div>${field('Hesap / varlık adı','aName','text',a.name||'')}${field('Mevcut bakiye (₺)','aBalance','number',a.balance??'','step="0.01" min="0"')}</div><div class="notice">Bu tutar varlığın güncel bakiyesidir. Gelir kaydı eklemek hesabını otomatik değiştirmez; çift kayıt oluşmaması için bakiye ve işlem kaydı ayrı tutulur.</div><div class="actions"><button class="primary" onclick="saveAsset('${id||''}')">Kaydet</button>${id?`<button class="secondary danger" onclick="deleteAsset('${id}')">Sil</button>`:''}</div>`)}
+function saveAsset(id){const name=document.getElementById('aName').value.trim(),balance=num('aBalance');if(!name){alert('Hesap adı gir.');return}const o={id:id||crypto.randomUUID(),type:document.getElementById('aType').value,name,balance};const old=db.assets.find(x=>x.id===id);if(old)Object.assign(old,o);else db.assets.push(o);closeModal();save()}
+function deleteAsset(id){if(confirm('Varlık kaydı silinsin mi?')){db.assets=db.assets.filter(x=>x.id!==id);closeModal();save()}}
+function openGoal(id){const g=db.goals.find(x=>x.id===id)||{};openModal(`<h2>${id?'Hedefi düzenle':'Yeni hedef'}</h2><div class="formgrid"><div class="field"><label>Hedef türü</label><select id="gType"><option ${g.type==='Borç kapatma'?'selected':''}>Borç kapatma</option><option ${g.type==='Birikim'?'selected':''}>Birikim</option></select></div>${field('Hedef adı','gName','text',g.name||'')}${field('Hedef tutarı (₺)','gTarget','number',g.target??'','min="0.01" step="0.01"')}${field('Mevcut ilerleme (₺)','gCurrent','number',g.current??'0','min="0" step="0.01"')}${field('Hedef tarihi','gDate','date',g.date||'')}</div><div class="actions"><button class="primary" onclick="saveGoal('${id||''}')">Kaydet</button>${id?`<button class="secondary danger" onclick="deleteGoal('${id}')">Sil</button>`:''}</div>`)}
+function saveGoal(id){const name=document.getElementById('gName').value.trim(),target=num('gTarget');if(!name||target<=0){alert('Hedef adı ve tutarı gir.');return}const o={id:id||crypto.randomUUID(),type:document.getElementById('gType').value,name,target,current:num('gCurrent'),date:document.getElementById('gDate').value};const old=db.goals.find(x=>x.id===id);if(old)Object.assign(old,o);else db.goals.push(o);closeModal();save()}
+function deleteGoal(id){if(confirm('Hedef silinsin mi?')){db.goals=db.goals.filter(x=>x.id!==id);closeModal();save()}}
+function payDebt(id){const d=db.debts.find(x=>x.id===id);if(!d)return;openModal(`<h2>Borç ödemesi</h2><p class="muted">${esc(d.name)} · kalan ${money(d.balance)}</p><div class="formgrid">${field('Ödeme tutarı (₺)','pAmount','number','','min="0.01" step="0.01"')}${field('Ödeme tarihi','pDate','date',today())}</div><div class="notice">Ödeme varlık bakiyesinden otomatik düşülmez; ilgili hesabın bakiyesini ayrıca güncelle. Böylece hesap eşleştirmesi yapmadığın bir ödeme yanlış hesaba yazılmaz.</div><div class="actions"><button class="primary" onclick="savePayment('${id}')">Ödemeyi kaydet</button></div>`)}
+function savePayment(id){const d=db.debts.find(x=>x.id===id),amount=num('pAmount');if(!d||amount<=0||amount>d.balance){alert('Ödeme tutarı kalan borçtan büyük olamaz.');return}d.balance=Math.max(0,d.balance-amount);if(d.remaining>0)d.remaining=Math.max(0,d.remaining-1);db.tx.push({id:crypto.randomUUID(),type:'payment',amount,category:'Borç ödemesi',date:document.getElementById('pDate').value||today(),desc:d.name,debtId:id});closeModal();save()}
+function filterTx(f,el){txFilter=f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderTx()}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='finansim-yedek-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.debts)||!Array.isArray(x.tx)||!Array.isArray(x.assets)||!Array.isArray(x.goals))throw Error();if(confirm('Mevcut kayıtların yerine yedek yüklensin mi?')){db={...fresh(),...x};save();alert('Yedek geri yüklendi.')}}catch(err){alert('Dosya geçerli bir Finansım yedeği değil.')}e.target.value=''};r.readAsText(file)}
+function openBackup(){showPage('settings')}
+function resetData(){if(confirm('Tüm finans kayıtlarını kalıcı olarak silmek istediğine emin misin?')){db=fresh();save();document.documentElement.dataset.theme='light';alert('Kayıtlar silindi.')}}
+function render(){document.documentElement.dataset.theme=db.theme||'light';const now=new Date(),mk=now.toISOString().slice(0,7);document.getElementById('todayLabel').textContent=now.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const debt=db.debts.reduce((s,d)=>s+d.balance,0),assets=db.assets.reduce((s,a)=>s+a.balance,0);const txThis=db.tx.filter(t=>monthKey(t.date)===mk);const inc=txThis.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=txThis.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0),payments=txThis.filter(t=>t.type==='payment').reduce((s,t)=>s+t.amount,0);const up=db.debts.filter(d=>d.due&&d.balance>0&&d.due>=today()).reduce((s,d)=>s+d.monthly,0);
+setText('netWorth',money(assets-debt));setText('heroAssets',money(assets));setText('heroDebt',money(debt));setText('monthIncome',money(inc));setText('monthExpense',money(exp));setText('monthNet',money(inc-exp-payments));setText('upcomingTotal',money(up));setText('debtTotal',money(debt));setText('debtMonthly',money(db.debts.reduce((s,d)=>s+d.monthly,0)));setText('assetTotal',money(assets));setText('txIncome',money(inc));setText('txExpense',money(exp));setText('reportIncome',money(db.tx.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0)));setText('reportExpense',money(db.tx.filter(t=>t.type==='expense'||t.type==='payment').reduce((s,t)=>s+t.amount,0)));
+renderDebts();renderAssets();renderTx();renderPayments();renderGoals();renderReports()}
+function setText(id,v){document.getElementById(id).textContent=v}
+function renderDebts(){const el=document.getElementById('debtList');if(!db.debts.length){el.innerHTML='<div class="empty">Henüz borç kaydı yok.<br>“Borç ekle” ile başlayabilirsin.</div>';return}el.innerHTML=db.debts.map(d=>`<div class="panel"><div class="row"><div><div class="item-title">${esc(d.name)}</div><div class="item-sub">${esc(d.type)}${d.rate?' · yıllık %'+d.rate:''}</div></div><div class="item-amount red">${money(d.balance)}</div></div><div class="item-sub">Aylık plan: ${money(d.monthly)} · Kalan taksit: ${d.remaining||'—'}</div><div class="item-sub">Vade: ${d.due||'Belirtilmedi'}</div><div class="actions"><button class="primary" onclick="payDebt('${d.id}')">Ödeme yap</button><button class="secondary" onclick="openDebt('${d.id}')">Düzenle</button></div></div>`).join('')}
+function renderAssets(){const el=document.getElementById('assetList');el.innerHTML=db.assets.length?db.assets.map(a=>`<div class="panel row"><div><div class="item-title">${esc(a.name)}</div><div class="item-sub">${esc(a.type)}</div></div><div style="text-align:right"><div class="item-amount green">${money(a.balance)}</div><button class="linkbtn" onclick="openAsset('${a.id}')">Düzenle</button></div></div>`).join(''):'<div class="empty">Henüz varlık veya hesap eklenmedi.</div>'}
+function renderTx(){const el=document.getElementById('txList');let arr=[...db.tx].filter(t=>txFilter==='all'||t.type===txFilter).sort((a,b)=>b.date.localeCompare(a.date));el.innerHTML=arr.length?arr.map(t=>`<div class="panel row"><div><div class="item-title">${esc(t.desc||t.category)}</div><div class="item-sub">${esc(t.category)} · ${t.date}</div></div><div style="text-align:right"><div class="item-amount ${t.type==='income'?'green':t.type==='payment'?'red':''}">${t.type==='income'?'+':'−'}${money(t.amount)}</div>${t.type!=='payment'?`<button class="linkbtn" onclick="openTxn('${t.type}','${t.id}')">Düzenle</button>`:'<span class="badge">Borç ödemesi</span>'}</div></div>`).join(''):'<div class="empty">Bu filtrede işlem yok.</div>'}
+function renderPayments(){const el=document.getElementById('paymentList'),list=db.debts.filter(d=>d.balance>0).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));el.innerHTML=list.length?list.map(d=>`<div class="panel row"><div><div class="item-title">${esc(d.name)}</div><div class="item-sub">${d.due?'Vade: '+d.due:'Vade belirtilmedi'} · Plan: ${money(d.monthly)}</div>${d.due&&d.due<today()?'<span class="badge overdue">Vadesi geçmiş</span>':''}</div><div style="text-align:right"><div class="item-amount">${money(d.balance)}</div><button class="linkbtn" onclick="payDebt('${d.id}')">Ödeme yap</button></div></div>`).join(''):'<div class="empty">Ödeme bekleyen borç bulunmuyor.</div>';document.getElementById('dashboardUpcoming').innerHTML=list.slice(0,3).map(d=>`<div class="panel row"><div><b>${esc(d.name)}</b><div class="item-sub">${d.due||'Vade girilmedi'}</div></div><b>${money(d.monthly||d.balance)}</b></div>`).join('')||'<div class="empty">Yaklaşan ödeme yok.</div>'}
+function renderGoals(){const el=document.getElementById('goalList');const html=db.goals.map(g=>{const pct=Math.min(100,g.current/g.target*100);return `<div class="panel"><div class="row"><div><b>${esc(g.name)}</b><div class="item-sub">${esc(g.type)} ${g.date?'· '+g.date:''}</div></div><button class="linkbtn" onclick="openGoal('${g.id}')">Düzenle</button></div><div class="row" style="margin-top:10px"><span>${money(g.current)} / ${money(g.target)}</span><b>${pct.toFixed(0)}%</b></div><div class="progress"><span style="width:${pct}%"></span></div></div>`}).join('')||'<div class="empty">Henüz hedef oluşturulmadı.</div>';el.innerHTML=html;document.getElementById('dashboardGoals').innerHTML=db.goals.slice(0,2).map(g=>`<div class="panel"><div class="row"><b>${esc(g.name)}</b><b>${Math.min(100,g.current/g.target*100).toFixed(0)}%</b></div><div class="progress"><span style="width:${Math.min(100,g.current/g.target*100)}%"></span></div></div>`).join('')||'<div class="empty">Henüz hedef yok.</div>'}
+function renderReports(){const now=new Date(),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.toISOString().slice(0,7);const label=d.toLocaleDateString('tr-TR',{month:'short'});const income=db.tx.filter(t=>monthKey(t.date)===key&&t.type==='income').reduce((s,t)=>s+t.amount,0),expense=db.tx.filter(t=>monthKey(t.date)===key&&(t.type==='expense'||t.type==='payment')).reduce((s,t)=>s+t.amount,0);months.push({label,income,expense})}const max=Math.max(1,...months.flatMap(x=>[x.income,x.expense]));document.getElementById('reportBars').innerHTML=months.map(m=>`<div><div class="barrow"><span>${m.label}</span><div class="bartrack"><div class="barfill" style="width:${m.income/max*100}%"></div></div><b>${money(m.income)}</b></div><div class="barrow"><span></span><div class="bartrack"><div class="barfill" style="width:${m.expense/max*100}%;background:var(--red)"></div></div><span class="muted">${money(m.expense)}</span></div></div>`).join('');const cats={};db.tx.filter(t=>t.type==='expense'&&monthKey(t.date)===new Date().toISOString().slice(0,7)).forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);document.getElementById('categoryReport').innerHTML=entries.length?entries.map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${esc(k)}</span><b>${money(v)}</b></div>`).join(''):'<div class="empty">Bu ay gider kaydı yok.</div>'}
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Çevrimdışı destek kaydedilemedi:", err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
