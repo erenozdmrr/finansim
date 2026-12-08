@@ -22,6 +22,7 @@
     if(kind==='loan') rate=0;
     byId('iRate').value=rate.toFixed(2);
     byId('iRateHelp').textContent=kind==='loan'?'Kredi sözleşmendeki yıllık faiz oranını gir.':'TCMB Aralık 2026 azami aylık oranı; bankanın gerçek oranını biliyorsan değiştirebilirsin.';
+    byId('iRateLabel').textContent=kind==='loan'?'Yıllık faiz oranı (%)':'Aylık faiz oranı (%)';
     calculate();
   }
   function fillDebt() {
@@ -30,7 +31,7 @@
     byId('iBalance').value=Number(d.balance||0).toFixed(2);
     const type=String(d.type||'').toLocaleLowerCase('tr-TR');
     byId('iKind').value=type.includes('kart')?'card':type.includes('ihtiyaç')||type.includes('taşıt')||type.includes('konut')?'loan':'kmh';
-    if(byId('iKind').value==='loan' && Number(d.rate)>0) byId('iRate').value=(Number(d.rate)/12).toFixed(2);
+    if(byId('iKind').value==='loan' && Number(d.rate)>0) byId('iRate').value=Number(d.rate).toFixed(2);
     else defaults();
     calculate();
   }
@@ -46,7 +47,7 @@
     byId('iFormula').textContent=kind==='loan'?'Anapara × yıllık faiz × gün / 365':'Anapara × aylık faiz × gün / 30';
   }
   function init() {
-    const settings=document.querySelector('#settings .panel');
+    const settings=Array.from(document.querySelectorAll('#settings .panel')).find(p=>p.innerText.includes('Finans araçları'));
     if(!settings || byId(pageId))return;
     const tools=settings.querySelector('.actions');
     if(tools) tools.insertAdjacentHTML('beforeend','<button class="secondary" onclick="showPage(\'interest\')">Faiz hesaplama</button>');
@@ -62,7 +63,7 @@
           <div class="field"><label>Borç türü</label><select id="iKind" onchange="interestDefaults()"><option value="card">Kredi kartı dönem borcu</option><option value="kmh">Ek hesap / KMH</option><option value="cash">Kart nakit avans</option><option value="fx">Döviz kredi kartı</option><option value="loan">Tüketici kredisi (yaklaşık)</option></select></div>
           <div class="field"><label>Faiz durumu</label><select id="iStatus" onchange="interestDefaults()"><option value="normal">Akdi faiz</option><option value="overdue">Gecikme faizi</option></select></div>
           <div class="field"><label>Faiz hesaplanacak bakiye (₺)</label><input id="iBalance" type="number" min="0" step="0.01" value="0" oninput="interestCalculate()"></div>
-          <div class="field"><label>Aylık faiz oranı (%)</label><input id="iRate" type="number" min="0" step="0.01" value="3.08" oninput="interestCalculate()"></div>
+          <div class="field"><label id="iRateLabel">Aylık faiz oranı (%)</label><input id="iRate" type="number" min="0" step="0.01" value="3.08" oninput="interestCalculate()"></div>
           <div class="field"><label>Başlangıç tarihi</label><input id="iStart" type="date" value="${new Date().toISOString().slice(0,10)}" oninput="interestCalculate()"></div>
           <div class="field"><label>Hesaplama bitiş tarihi</label><input id="iEnd" type="date" value="${new Date(new Date().getFullYear(),new Date().getMonth()+1,0).toISOString().slice(0,10)}" oninput="interestCalculate()"></div>
         </div>
